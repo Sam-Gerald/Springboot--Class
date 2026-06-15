@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 
@@ -77,5 +78,13 @@ public class CartService {
             return true;
         }
         return  false;
+    }
+
+    public List<Cartitem> getAllItm(String employeeId) {
+        Optional<Employee> emp = employeeRepository.findById(Long.valueOf(employeeId));
+
+        return employeeRepository.findById(Long.valueOf(employeeId))
+                .map(cartitemRepository::findByEmployee)
+                .orElseGet(List::of);
     }
 }

@@ -7,11 +7,17 @@ import org.springframework.data.domain.Limit;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 @Repository
 public interface CartitemRepository extends JpaRepository<Cartitem,Long> {
     Cartitem findByEmployeeAndProduct(Employee employee, Product product);
 
 
     void deleteByEmployeeAndProduct(Employee employee, Product product);
+
+    List<Cartitem> findByEmployee(Employee employee);
     }
+
+
 

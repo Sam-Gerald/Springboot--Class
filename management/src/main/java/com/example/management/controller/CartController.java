@@ -22,21 +22,22 @@ public class CartController {
 
     @PostMapping
     public ResponseEntity<String> addcartitems(
-            @RequestHeader ("X-User-ID") String employeeid,
-            @RequestBody CartitemRequest request){
-        if(!cartService.addcartitems(employeeid, request)){
+            @RequestHeader("X-User-ID") String employeeid,
+            @RequestBody CartitemRequest request) {
+        if (!cartService.addcartitems(employeeid, request)) {
             return ResponseEntity.badRequest().body("Product is out of stock or User is not Found");
         }
         return ResponseEntity.status(HttpStatus.CREATED).body("Product is added to cart");
     }
 
     @DeleteMapping("/{productid}")
-    public ResponseEntity<Void> removefromcart(@RequestHeader("X-User-ID") String employeeid, @PathVariable Long productid){
-        boolean delete = cartService.deletefromcartitem(employeeid,productid);
-        return delete? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
+    public ResponseEntity<Void> removefromcart(@RequestHeader("X-User-ID") String employeeid, @PathVariable Long productid) {
+        boolean delete = cartService.deletefromcartitem(employeeid, productid);
+        return delete ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
     }
 
     @GetMapping
-    public ResponseEntity<List<Cartitem>>  getallitem(@RequestHeader("X-User-ID"))
-
+    public ResponseEntity<List<Cartitem>> getAllCart(@RequestHeader("X-User-ID") String employeeId) {
+        return ResponseEntity.ok(cartService.getAllItm(employeeId));
+    }
 }
