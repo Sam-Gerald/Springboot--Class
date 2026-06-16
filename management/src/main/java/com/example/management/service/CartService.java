@@ -87,4 +87,8 @@ public class CartService {
                 .map(cartitemRepository::findByEmployee)
                 .orElseGet(List::of);
     }
+
+    public void clearCart(String employeeid){
+        employeeRepository.findById(Long.valueOf(employeeid)).ifPresent(cartitemRepository::deleteByEmployee);
+    }
 }

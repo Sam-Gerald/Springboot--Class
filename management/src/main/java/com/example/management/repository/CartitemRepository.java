@@ -17,7 +17,9 @@ public interface CartitemRepository extends JpaRepository<Cartitem,Long> {
     void deleteByEmployeeAndProduct(Employee employee, Product product);
 
     List<Cartitem> findByEmployee(Employee employee);
-    }
+
+    void deleteByEmployee(Employee employee);
+}
 
 
 
